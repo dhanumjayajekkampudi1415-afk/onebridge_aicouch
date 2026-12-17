@@ -36,6 +36,10 @@ export interface CoachModule {
   related: CoachLink[];
   /** The single recommended next action. */
   next: CoachLink;
+  /** Short prompts shown in the chat welcome for this capability. */
+  suggestedPrompts: string[];
+  /** Keywords/phrases used by the local demo intent router. */
+  intentKeywords: string[];
 }
 
 /** Context passed between features via the URL. */
@@ -44,4 +48,35 @@ export interface CoachContext {
   goal?: string | null;
   from?: string | null;
   feature?: string | null;
+}
+
+export type MessageRole = 'user' | 'assistant';
+
+export type MessageStatus = 'ready' | 'pending' | 'error';
+
+export interface SuggestedAction {
+  label: string;
+  prompt?: string;
+  to?: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: MessageRole;
+  content: string;
+  createdAt: string;
+  status: MessageStatus;
+  capability?: CoachModuleId | 'general';
+  suggestedActions?: SuggestedAction[];
+  /** True when this message is local demo/orchestration output, not a real AI response. */
+  demo?: boolean;
+  feedback?: 'up' | 'down' | null;
+}
+
+export interface Conversation {
+  id: string;
+  title: string;
+  createdAt: string;
+  updatedAt: string;
+  messages: ChatMessage[];
 }

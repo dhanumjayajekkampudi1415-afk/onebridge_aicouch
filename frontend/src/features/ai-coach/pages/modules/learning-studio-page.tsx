@@ -6,7 +6,7 @@ import { getCoachModuleById } from '../../lib/modules';
 
 const languages = ['English', 'Telugu', 'Hindi', 'Tamil'];
 
-/** Mode picker with honest placeholders — 3D and voice runtimes arrive in Phase 3. */
+/** Mode picker with honest placeholders Ã¢â‚¬â€ 3D and voice runtimes arrive in Phase 3. */
 function StudioModes() {
   const module = getCoachModuleById('learning-studio')!;
   const [mode, setMode] = useState(module.features[0].id);

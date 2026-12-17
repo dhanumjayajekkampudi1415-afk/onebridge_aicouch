@@ -13,6 +13,12 @@ export const coachModules: CoachModule[] = [
     path: `${base}/career-assistant`,
     description: 'Guidance for every career stage, from first steps to advancement.',
     icon: 'Compass',
+    suggestedPrompts: [
+      'Help me choose a career path in tech',
+      'I am a final-year student. What roles fit me?',
+      'How do I return to work after a career break?',
+    ],
+    intentKeywords: ['career', 'job', 'role', 'profession', 'resume gap', 'return to work', 'graduate', 'placement', 'interview path', 'promotion', 'switch career'],
     features: [
       { id: 'student', label: 'Student Career Guidance', description: 'Explore options while you study.' },
       { id: 'graduate', label: 'Graduate Career Guidance', description: 'Move from study into your first role.' },
@@ -59,6 +65,12 @@ export const coachModules: CoachModule[] = [
     path: `${base}/skill-intelligence`,
     description: 'See what you know, what is missing and what to learn next.',
     icon: 'BrainCircuit',
+    suggestedPrompts: [
+      'Analyse my technical skills for a frontend role',
+      'What skills do I need to become a data analyst?',
+      'Find the gap between my skills and my target role',
+    ],
+    intentKeywords: ['skill', 'skills', 'gap', 'strength', 'weakness', 'assess my', 'what do i need', 'missing', 'competency', 'ability'],
     features: [
       { id: 'assessment', label: 'Skill Assessment', description: 'Measure your current skill level.' },
       {
@@ -97,6 +109,12 @@ export const coachModules: CoachModule[] = [
     path: `${base}/learning-path`,
     description: 'A roadmap shaped around your goal, level and pace.',
     icon: 'Route',
+    suggestedPrompts: [
+      'Create a 30-day Python learning roadmap for a beginner',
+      'Build a learning path to become a web developer',
+      'Give me a weekly plan to learn SQL',
+    ],
+    intentKeywords: ['roadmap', 'learning path', 'plan', 'study plan', '30-day', 'week', 'curriculum', 'milestone', 'beginner path', 'learn step by step'],
     features: [
       {
         id: 'generator',
@@ -152,6 +170,12 @@ export const coachModules: CoachModule[] = [
     path: `${base}/knowledge-assistant`,
     description: 'Ask questions, clear doubts and get concepts explained simply.',
     icon: 'MessageSquareText',
+    suggestedPrompts: [
+      'Explain machine learning in simple language',
+      'What is recursion? Give me an example',
+      'Summarise this topic for quick revision',
+    ],
+    intentKeywords: ['explain', 'what is', 'how does', 'why', 'define', 'concept', 'doubt', 'understand', 'teach me', 'meaning', 'difference between', 'summary', 'notes'],
     features: [
       {
         id: 'chat',
@@ -197,6 +221,12 @@ export const coachModules: CoachModule[] = [
     path: `${base}/learning-studio`,
     description: 'Learn by seeing, listening and interacting.',
     icon: 'Box',
+    suggestedPrompts: [
+      'Teach me how a neural network works visually',
+      'Show me a flowchart for how the web works',
+      'Explain sorting with a visual example',
+    ],
+    intentKeywords: ['visual', 'visualise', 'visualize', '3d', 'diagram', 'flowchart', 'mind map', 'animation', 'simulate', 'simulation', 'show me', 'interactive'],
     features: [
       {
         id: '3d',
@@ -238,6 +268,12 @@ export const coachModules: CoachModule[] = [
     path: `${base}/adaptive-learning`,
     description: 'Practise, measure and adapt your study plan to your performance.',
     icon: 'Activity',
+    suggestedPrompts: [
+      'Generate a 10-question quiz on Python functions',
+      'Test my knowledge of JavaScript basics',
+      'Help me revise with flashcards for SQL',
+    ],
+    intentKeywords: ['quiz', 'test', 'practice', 'practise', 'assess', 'assessment', 'flashcard', 'revision', 'revise', 'score', 'performance', 'weak topic', 'exam'],
     features: [
       { id: 'assessment', label: 'Knowledge Assessment', description: 'Check what you have learned.' },
       {
@@ -285,6 +321,12 @@ export const coachModules: CoachModule[] = [
     path: `${base}/resources`,
     description: 'Learning materials matched to your path and career goal.',
     icon: 'BookOpen',
+    suggestedPrompts: [
+      'Recommend beginner-friendly resources to learn SQL',
+      'Find videos and docs for learning React',
+      'Suggest practice projects for Python',
+    ],
+    intentKeywords: ['resource', 'resources', 'video', 'videos', 'documentation', 'docs', 'tutorial', 'course', 'material', 'recommend', 'where can i learn', 'links', 'book'],
     features: [
       { id: 'recommended', label: 'Recommended Learning Resources', description: 'Picked for your current goal.' },
       { id: 'docs', label: 'Documentation Library', description: 'Guides and reference material.' },
@@ -326,8 +368,18 @@ export function getCoachModuleById(id: string): CoachModule | undefined {
 
 export function getCoachModuleByPath(pathname: string): CoachModule | undefined {
   const normalized = pathname.replace(/\/$/, '') || '/';
-  return coachModules.find((m) => m.path === base ? normalized === base : normalized.startsWith(m.path));
+  return coachModules.find((m) => (m.path === base ? normalized === base : normalized.startsWith(m.path)));
 }
+
+/** Suggested prompts shown on the welcome screen (one per capability + a couple extras). */
+export const welcomePrompts = [
+  'Help me choose a career',
+  'Analyse my technical skills',
+  'Create a personalised learning roadmap',
+  'Explain a difficult concept in simple words',
+  'Generate a practice quiz',
+  'Recommend learning resources',
+];
 
 /** Append shared context to a feature link without losing its own query string. */
 export function withCoachContext(to: string, context: CoachContext): string {

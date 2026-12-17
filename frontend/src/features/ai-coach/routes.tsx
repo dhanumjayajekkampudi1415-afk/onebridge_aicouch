@@ -1,8 +1,8 @@
 /**
- * FEATURE: ai-coach — OWNER: Team 5 (AI Coach)
+ * FEATURE: ai-coach â€” OWNER: Team 5 (AI Coach)
  * Spec: docs/feature-playbooks/ai-coach.md
  *
- * Routes are picked up automatically by src/app/router.tsx — never edit the router.
+ * Routes are picked up automatically by src/app/router.tsx â€” never edit the router.
  * AI Coach integrates into the existing app; it has no sidebar and no separate dashboard.
  */
 import { FEATURE_PATHS } from '@/constants/routes';
